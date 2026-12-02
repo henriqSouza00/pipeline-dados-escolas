@@ -1,0 +1,34 @@
+version: 2
+
+models:
+  - name: stg_alunos
+    description: Alunos limpos, sem duplicados (de-para por CPF) e sem registros em quarentena.
+    columns:
+      - name: id_aluno
+        tests: [unique, not_null]
+      - name: cpf
+        tests: [unique, not_null]
+
+  - name: stg_matriculas
+    description: Matrículas apontando para o aluno mantido.
+    columns:
+      - name: id_matricula
+        tests: [unique, not_null]
+
+  - name: stg_parcelas
+    description: Parcelas com valor maior que zero.
+    columns:
+      - name: id_parcela
+        tests: [unique, not_null]
+
+  - name: stg_pagamentos
+    description: Pagamentos com parcela existente, feitos até a data de referência.
+    columns:
+      - name: id_pagamento
+        tests: [unique, not_null]
+
+  - name: stg_creditos
+    description: Créditos de boleto informados pelo banco até a data de referência.
+    columns:
+      - name: id_parcela
+        tests: [not_null]

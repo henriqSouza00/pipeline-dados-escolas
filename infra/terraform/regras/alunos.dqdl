@@ -1,0 +1,7 @@
+Rules = [
+    IsComplete "id",
+    IsUnique "id",
+    IsComplete "cpf",
+    ColumnLength "cpf" = 11,
+    ColumnValues "data_nascimento" > "1900-01-01"
+]

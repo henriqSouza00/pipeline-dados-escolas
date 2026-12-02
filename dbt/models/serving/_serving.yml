@@ -1,0 +1,55 @@
+version: 2
+
+models:
+  - name: dim_aluno
+    description: 1 linha por aluno, mais a linha -1 para cadastros em quarentena.
+    columns:
+      - name: sk_aluno
+        tests: [unique, not_null]
+
+  - name: dim_turma
+    description: 1 linha por turma, com curso e unidade.
+    columns:
+      - name: sk_turma
+        tests: [unique, not_null]
+
+  - name: dim_tempo
+    description: 1 linha por dia de 2026.
+    columns:
+      - name: data
+        tests: [unique, not_null]
+
+  - name: fato_parcelas
+    description: 1 linha por parcela, com a situação no último dia da competência.
+    columns:
+      - name: id_parcela
+        tests: [unique, not_null]
+      - name: sk_aluno
+        tests:
+          - not_null
+          - relationships:
+              arguments: {to: ref('dim_aluno'), field: sk_aluno}
+      - name: sk_turma
+        tests:
+          - not_null
+          - relationships:
+              arguments: {to: ref('dim_turma'), field: sk_turma}
+      - name: vencimento
+        tests:
+          - relationships:
+              arguments: {to: ref('dim_tempo'), field: data}
+      - name: situacao
+        tests:
+          - accepted_values:
+              arguments: {values: [PAGA, CANCELADA, VENCIDA, A_VENCER]}
+
+  - name: fato_conciliacao
+    description: 1 linha por boleto, comparando o ERP com o banco.
+    columns:
+      - name: id_parcela
+        tests: [unique, not_null]
+      - name: status
+        tests:
+          - accepted_values:
+              arguments:
+                values: [OK, DIVERGENTE, SEM_CREDITO, AGUARDANDO_CREDITO, CREDITO_SEM_PAGAMENTO]

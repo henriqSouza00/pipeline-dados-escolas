@@ -1,0 +1,9 @@
+escolas:
+  target: local
+  outputs:
+    local:
+      type: duckdb
+      path: /opt/airflow/dados/serving/escolas.duckdb
+      extensions:
+        - iceberg
+      threads: 2

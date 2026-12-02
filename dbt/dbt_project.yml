@@ -1,0 +1,20 @@
+name: escolas
+version: "0.1.0"
+config-version: 2
+profile: escolas
+
+model-paths: ["models"]
+macro-paths: ["macros"]
+
+vars:
+  competencia: "2026-01"
+  warehouse: "/opt/airflow/dados/warehouse"
+
+models:
+  escolas:
+    staging:
+      +materialized: view
+      +schema: staging
+    serving:
+      +materialized: table
+      +schema: serving

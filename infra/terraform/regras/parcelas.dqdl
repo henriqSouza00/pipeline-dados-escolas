@@ -1,0 +1,7 @@
+Rules = [
+    IsComplete "id",
+    IsUnique "id",
+    IsComplete "id_matricula",
+    ColumnValues "valor" > 0,
+    ColumnValues "situacao" in ["ABERTA", "PAGA", "CANCELADA"]
+]
